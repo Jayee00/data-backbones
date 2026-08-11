@@ -21,7 +21,7 @@ def run(cmd):
 
 def main():
     if not Path("films.json").exists():
-        if not run(["fetch_tmdb.py"]):
+        if not run(["fetch.py"]):
             sys.exit("fetch failed — check TMDB_KEY in .env")
     else:
         print("films.json exists — skipping fetch")
