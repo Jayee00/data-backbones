@@ -44,10 +44,10 @@ def discover_decade(start, end):
     while len(films) < FILMS_PER_DECADE * 2 and page <= 10:  # overfetch; some get skipped
         data = get(f"{BASE}/discover/movie",
                    sort_by="vote_average.desc",
-                   **{"vote_count.gte": 300},
-                   primary_release_date_gte=f"{start}-01-01",
-                   primary_release_date_lte=f"{end}-12-31",
-                   page=page)
+                   page=page,
+                   **{"vote_count.gte": 300,
+                      "primary_release_date.gte": f"{start}-01-01",
+                      "primary_release_date.lte": f"{end}-12-31"})
         films.extend(data["results"])
         page += 1
     return films
