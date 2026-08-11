@@ -1,0 +1,10 @@
+.env
+stills/
+artifacts/
+runs/
+__pycache__/
+.venv/
+.DS_Store
+*.npy
+*.pt
+*.pkl
