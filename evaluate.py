@@ -12,7 +12,7 @@ import numpy as np
 
 from harness import build_splits, evaluate
 
-GALLERY_N = 12   # stills per film into the searchable gallery; rest become queries
+GALLERY_N = 8   # stills per film into the searchable gallery; rest become queries
 
 
 def gallery_query_split(rows):
